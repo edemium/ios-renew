@@ -3,10 +3,10 @@
 </p>
 
 <p align="center">
-  <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-0d0c14?style=flat-square"></a>
-  <img alt="macOS" src="https://img.shields.io/badge/macOS-Xcode%2026%2B-7a5cff?style=flat-square&logo=apple&logoColor=white">
-  <img alt="Python 3" src="https://img.shields.io/badge/python-3%20%C2%B7%20no%20deps-e45bb5?style=flat-square&logo=python&logoColor=white">
-  <img alt="Free Apple ID" src="https://img.shields.io/badge/Apple%20ID-free-41b8c9?style=flat-square">
+  <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-101319?style=for-the-badge"></a>
+  <img alt="macOS · Xcode 26+" src="https://img.shields.io/badge/macOS-Xcode%2026%2B-2f6fd0?style=for-the-badge&logo=apple&logoColor=white">
+  <img alt="Python 3" src="https://img.shields.io/badge/python-3%20·%20no%20deps-6b3fd4?style=for-the-badge&logo=python&logoColor=white">
+  <a href="https://edemium.ru/vibe/"><img alt="Edemium" src="https://img.shields.io/badge/by-Edemium-b4318f?style=for-the-badge"></a>
 </p>
 
 <p align="center">

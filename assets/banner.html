@@ -1,38 +1,47 @@
-<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-*{margin:0;box-sizing:border-box}body{width:1280px;height:640px;overflow:hidden;font-family:Inter,sans-serif;background:#f4f3f8}
-.w{position:absolute;inset:0;background:
-radial-gradient(60% 80% at 85% 20%,rgba(190,160,255,.55),transparent 60%),
-radial-gradient(50% 70% at 70% 95%,rgba(255,170,220,.5),transparent 60%),
-radial-gradient(45% 60% at 100% 60%,rgba(140,215,225,.5),transparent 60%),
-linear-gradient(135deg,#fbfbfd,#eceaf3)}
-.l{position:absolute;left:84px;top:96px;width:640px}
-.k{font:500 15px 'JetBrains Mono';letter-spacing:.18em;text-transform:uppercase;color:#6b6880}
-h1{font:600 92px/1 Unbounded;color:#0d0c14;margin:22px 0 26px;letter-spacing:-.02em}
-h1 b{background:linear-gradient(90deg,#7a5cff,#e45bb5,#41b8c9);-webkit-background-clip:text;color:transparent}
-p{font:400 29px/1.35 Inter;color:#2b2a35}
-.chips{display:flex;gap:12px;margin-top:40px}
-.chip{font:500 18px Inter;padding:11px 18px;border-radius:99px;background:rgba(255,255,255,.75);border:1px solid rgba(20,20,40,.08);box-shadow:0 6px 20px rgba(60,40,120,.08)}
-.chip.d{background:#0d0c14;color:#fff}
-.ph{position:absolute;right:120px;top:84px;width:250px;height:480px;border-radius:52px;background:#0d0c14;padding:12px;box-shadow:0 40px 80px rgba(50,30,110,.28)}
-.sc{width:100%;height:100%;border-radius:42px;background:linear-gradient(160deg,#1c1a2b,#2a2140 60%,#3a2350);position:relative;overflow:hidden}
-.isl{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:96px;height:28px;border-radius:20px;background:#000}
-.ring{position:absolute;left:50%;top:150px;transform:translateX(-50%);width:150px;height:150px}
-.d7{position:absolute;left:0;right:0;top:196px;text-align:center;font:600 52px Unbounded;color:#fff}
-.d7 small{display:block;font:500 13px 'JetBrains Mono';letter-spacing:.15em;color:#b9b2d6;margin-top:6px}
-.nt{position:absolute;left:14px;right:14px;bottom:22px;padding:12px 14px;border-radius:18px;background:rgba(255,255,255,.12);color:#fff;font:500 14px Inter}
-.nt i{font-style:normal;color:#9be6c0}
-.loop{position:absolute;right:420px;bottom:56px}
-</style></head><body><div class="w"></div>
-<div class="l"><div class="k">open source · macOS · Xcode</div>
-<h1>ios-<b>renew</b></h1>
-<p>Your own iOS app on your own iPhone.<br>No App Store. No $99 a year.<br>Your Mac re-signs it before the 7 days run out.</p>
-<div class="chips"><span class="chip d">free Apple ID</span><span class="chip">Wi-Fi or cable</span><span class="chip">data kept</span></div></div>
+*{margin:0;box-sizing:border-box}html,body{width:1280px;height:400px;overflow:hidden}
+body{font-family:Inter,sans-serif;background:#101319;position:relative;color:#fff}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:40px 40px}
+.glow{position:absolute;inset:0;background:
+radial-gradient(40% 70% at 72% 25%,rgba(47,111,208,.30),transparent 70%),
+radial-gradient(35% 70% at 92% 20%,rgba(180,49,143,.32),transparent 70%),
+radial-gradient(35% 65% at 98% 95%,rgba(201,138,18,.28),transparent 70%),
+radial-gradient(30% 60% at 70% 100%,rgba(15,138,138,.22),transparent 70%)}
+.line{position:absolute;left:0;right:0;bottom:0;height:6px;background:linear-gradient(90deg,#0f8a8a,#2f6fd0,#6b3fd4,#b4318f,#c98a12)}
+.logo{position:absolute;left:88px;top:118px;width:132px;height:132px;filter:drop-shadow(0 0 40px rgba(107,63,212,.45))}
+.t{position:absolute;left:264px;top:62px}
+.k{font:500 13px 'JetBrains Mono';letter-spacing:.2em;color:#8a90a6;text-transform:uppercase;margin-bottom:10px}
+h1{font:800 84px/1 Inter;letter-spacing:-.03em}
+h2{font:700 28px/1.25 Inter;margin-top:16px;color:#e9ebf3}
+h2 b{background:linear-gradient(90deg,#2f6fd0,#6b3fd4,#b4318f,#c98a12);-webkit-background-clip:text;color:transparent}
+.chips{display:flex;gap:10px;margin-top:26px}
+.chip{font:600 16px Inter;padding:9px 16px;border-radius:99px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:#cdd1de}
+.ph{position:absolute;right:96px;top:46px;width:168px;height:320px;border-radius:36px;background:#05060a;padding:8px;border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 60px rgba(0,0,0,.5),0 0 60px rgba(107,63,212,.25)}
+.sc{width:100%;height:100%;border-radius:29px;background:linear-gradient(170deg,#161a24,#1c1830);position:relative;overflow:hidden}
+.isl{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:62px;height:18px;border-radius:12px;background:#000}
+.ring{position:absolute;left:50%;top:76px;transform:translateX(-50%);width:104px;height:104px}
+.d7{position:absolute;left:0;right:0;top:104px;text-align:center;font:800 40px Inter}
+.d7s{position:absolute;left:0;right:0;top:190px;text-align:center;font:500 9px 'JetBrains Mono';letter-spacing:.16em;color:#8a90a6}
+.nt{position:absolute;left:9px;right:9px;bottom:14px;padding:8px 10px;border-radius:13px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08);font:600 10px/1.35 Inter;color:#dfe2ec}
+.nt i{font-style:normal;background:linear-gradient(90deg,#2f6fd0,#b4318f);-webkit-background-clip:text;color:transparent}
+</style></head><body><div class="grid"></div><div class="glow"></div>
+<div class="logo"><svg width="100%" height="100%" viewBox="0 0 672 672" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="foil" gradientUnits="userSpaceOnUse" x1="0" y1="672" x2="672" y2="0"><stop stop-color="#0f8a8a"/><stop offset=".28" stop-color="#2f6fd0"/><stop offset=".53" stop-color="#6b3fd4"/><stop offset=".77" stop-color="#b4318f"/><stop offset="1" stop-color="#c98a12"/></linearGradient></defs><rect width="672" height="672" rx="144" fill="url(#foil)"/>
+<g fill="#ffffff" transform="translate(73.9 117.2) scale(0.78)">
+<path d="M671.211 280.5C671.211 435.416 545.627 561 390.711 561H268.827H136.926V400.125L136.922 217.054H250.704H268.824L268.827 363.706V428.063H390.711C472.208 428.063 538.274 361.997 538.274 280.5C538.274 199.003 472.208 132.937 390.711 132.937H152.117H0.0117188V0H390.711C545.627 0 671.211 125.584 671.211 280.5Z" fill="#ffffff"/>
+<rect width="404.054" height="130.232" fill="#ffffff"/>
+<rect y="217.045" width="404.054" height="126.893" fill="#ffffff"/>
+<rect y="434.072" width="404.054" height="126.893" fill="#ffffff"/>
+</g>
+</svg></div>
+<div class="t"><div class="k">open source · by Edemium</div><h1>ios-renew</h1>
+<h2>Своё iOS-приложение на вашем iPhone —<br><b>без App Store и без $99 в год</b></h2>
+<div class="chips"><span class="chip">Бесплатный Apple ID</span><span class="chip">Wi-Fi или кабель</span><span class="chip">Данные на месте</span><span class="chip">Без пароля</span></div></div>
 <div class="ph"><div class="sc"><div class="isl"></div>
-<svg class="ring" viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#7a5cff"/><stop offset=".5" stop-color="#e45bb5"/><stop offset="1" stop-color="#41b8c9"/></linearGradient></defs>
-<circle cx="50" cy="50" r="44" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="7"/>
-<circle cx="50" cy="50" r="44" fill="none" stroke="url(#g)" stroke-width="7" stroke-linecap="round" stroke-dasharray="276" stroke-dashoffset="20" transform="rotate(-90 50 50)"/></svg>
-<div class="d7">7<small>DAYS · RENEWED</small></div>
-<div class="nt"><i>✓</i> Re-signed overnight · expires in 7 d</div></div></div>
-<svg class="loop" width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="#0d0c14" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity=".18"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg>
-</body></html>
+<svg class="ring" viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0f8a8a"/><stop offset=".35" stop-color="#2f6fd0"/><stop offset=".6" stop-color="#6b3fd4"/><stop offset=".85" stop-color="#b4318f"/><stop offset="1" stop-color="#c98a12"/></linearGradient></defs>
+<circle cx="50" cy="50" r="43" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="7"/>
+<circle cx="50" cy="50" r="43" fill="none" stroke="url(#g)" stroke-width="7" stroke-linecap="round" stroke-dasharray="270" stroke-dashoffset="18" transform="rotate(-90 50 50)"/></svg>
+<div class="d7">7</div><div class="d7s">ДНЕЙ · ПРОДЛЕНО</div>
+<div class="nt"><i>✓</i> Mac продлил ночью<br>следующее — через 4 дня</div></div></div>
+<div class="line"></div></body></html>
