@@ -54,7 +54,7 @@ ios-renew setup — keep your own iOS app alive with a free Apple ID
 ## Как это работает
 
 ```mermaid
-flowchart LR
+flowchart TD
     A["⏰ Раз в час<br/>агент macOS"] --> B{"До конца подписи<br/>больше 3 дней?"}
     B -- да --> Z["💤 Ничего не делать"]
     B -- нет --> C{"iPhone виден?<br/>кабель или Wi-Fi"}

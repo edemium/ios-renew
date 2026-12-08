@@ -36,7 +36,7 @@ The wizard finds your project, scheme, app and widget bundle IDs, Personal Team 
 ## How it works
 
 ```mermaid
-flowchart LR
+flowchart TD
     A["⏰ Every hour<br/>LaunchAgent"] --> B{"More than 3 days<br/>left on the profile?"}
     B -- yes --> Z["💤 Do nothing"]
     B -- no --> C{"iPhone reachable?<br/>cable or Wi-Fi"}
