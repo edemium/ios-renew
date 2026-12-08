@@ -1,0 +1,8 @@
+config.json
+status.json
+*.mobileprovision
+ProfileBackups/
+Build/
+*.log
+.DS_Store
+__pycache__/

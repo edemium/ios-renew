@@ -1,0 +1,12 @@
+{
+  "name": "MyApp",
+  "project": "/Users/you/Projects/MyApp/MyApp.xcodeproj",
+  "scheme": "MyApp",
+  "configuration": "Release",
+  "bundle": "com.example.myapp",
+  "extensions": [],
+  "team": "ABCDE12345",
+  "device": "00008110-000000000000000E",
+  "renewDaysBefore": 3,
+  "retryHours": 6
+}
