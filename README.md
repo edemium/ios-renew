@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.png" alt="ios-renew — своё iOS-приложение без App Store и без $99 в год" width="100%">
+  <img src="assets/banner-ru.png" alt="ios-renew — своё iOS-приложение без App Store и без $99 в год" width="100%">
 </p>
 
 <p align="center">
