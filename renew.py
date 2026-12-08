@@ -128,8 +128,13 @@ def device_ready(c):
         except subprocess.TimeoutExpired:
             return False
         if r.returncode: return False
-        d = json.loads(out.read_text()).get('result', {}).get('connectionProperties', {})
-        return d.get('pairingState') == 'paired' and d.get('tunnelState') not in ('unavailable', 'disconnected')
+        res = json.loads(out.read_text()).get('result', {})
+        # Xcode 27 moved this to properties.connection (state); older Xcode: connectionProperties (tunnelState)
+        new = (res.get('properties') or {}).get('connection') or {}
+        old = res.get('connectionProperties') or {}
+        paired = (new.get('pairingState') or old.get('pairingState')) == 'paired'
+        state = new.get('state') or old.get('tunnelState')
+        return paired and state not in ('unavailable', 'disconnected')
 
 
 def main():

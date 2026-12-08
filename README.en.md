@@ -1,116 +1,135 @@
-# ios-renew
+<p align="center">
+  <img src="assets/banner.png" alt="ios-renew — your own iOS app without the App Store or $99 a year" width="100%">
+</p>
 
-**Keep your own iOS app on your own iPhone — no App Store, no $99/year Apple Developer Program.**
+<p align="center">
+  <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-0d0c14?style=flat-square"></a>
+  <img alt="macOS" src="https://img.shields.io/badge/macOS-Xcode%2026%2B-7a5cff?style=flat-square&logo=apple&logoColor=white">
+  <img alt="Python 3" src="https://img.shields.io/badge/python-3%20%C2%B7%20no%20deps-e45bb5?style=flat-square&logo=python&logoColor=white">
+  <img alt="Free Apple ID" src="https://img.shields.io/badge/Apple%20ID-free-41b8c9?style=flat-square">
+</p>
 
-[Русская версия](README.md)
+<p align="center">
+  <a href="README.md">Русский</a> · <b>English</b>
+</p>
 
-With a free Apple ID, Xcode signs your app for only 7 days. After that the icon stays, but the app won't open. `ios-renew` fixes this on your Mac: every hour it checks the signing expiry and, a few days before it runs out, rebuilds the app and installs it over the old one — via cable or your home Wi-Fi. App data is kept.
+---
 
-We have kept our own calendar app alive this way since November 2026 with no manual renewals. Background (in Russian): [article on edemium.ru](https://edemium.ru/vibe/prilozhenie-na-iphone-bez-app-store/).
+With a free Apple ID, Xcode signs your app **for 7 days**. Then the icon stays, but the app won't open.
 
-## Features
+**ios-renew** lives on your Mac and checks the expiry every hour. Three days before it runs out, it rebuilds the app and installs it over the old one — via cable or your home Wi-Fi. App data is kept. It never asks for or stores your Apple ID password.
 
-- Renews N days before expiry (default: 3 of 7), not at the last minute.
-- Never reads or stores your Apple ID password: it uses the account already signed in to Xcode.
-- Installs over the existing app with `xcrun devicectl`, so app data survives.
-- Counts a renewal as successful **only** if the profile expiry actually moved forward. If Xcode reuses an old cached profile, nothing is installed and the status is `not_renewed`.
-- Moves this app's previous profiles aside before building so Xcode fetches fresh ones; restores them if the build fails.
-- Verifies the app and every embedded extension (widgets), runs `codesign --verify`, and confirms the new build is really on the phone.
-- Shows a macOS notification on failure.
+> We have kept our own calendar app alive this way since November 2026, with no manual renewals.
+> Background (in Russian): [edemium.ru article](https://edemium.ru/vibe/prilozhenie-na-iphone-bez-app-store/).
 
-## Free Apple ID limits
+## Quick start
 
-From [Apple's membership comparison](https://developer.apple.com/support/compare-memberships/):
-
-- provisioning profiles expire after **7 days**;
-- up to **3 apps** per device;
-- up to **10 App IDs** per 7 days and **3 devices**;
-- no server push notifications and no iCloud. Local notifications, widgets and Live Activities started on the device work.
-
-This is for **your own apps on your own devices**. To ship to customers or staff you need the paid program and TestFlight or the App Store.
-
-## One-time setup
-
-1. A Mac with Xcode and Python 3 (the system `/usr/bin/python3` is fine).
-2. Sign in to Xcode with your Apple ID: **Xcode → Settings → Accounts**.
-3. Connect the iPhone by cable and tap "Trust This Computer".
-4. Run the app once from Xcode (Signing & Capabilities → Team: your Personal Team, Automatic signing → Run). The iPhone will ask you to enable **Developer Mode** (Settings → Privacy & Security).
-5. For Wi-Fi renewals: select the iPhone in Finder and enable **"Show this iPhone when on Wi-Fi"**.
-
-## Install
+Prepare the Mac and phone once ([what exactly](#-one-time-setup)), then:
 
 ```bash
-git clone https://github.com/edemium/ios-renew.git
-cd ios-renew
-
-# one data folder = one app on one phone
-export RENEW_HOME="$HOME/Library/Application Support/ios-renew/myapp"
-mkdir -p "$RENEW_HOME"
-cp config.example.json "$RENEW_HOME/config.json"
+git clone https://github.com/edemium/ios-renew.git && cd ios-renew
+python3 setup.py ~/Projects/MyApp
 ```
 
-Fill in `config.json`:
+The wizard finds your project, scheme, app and widget bundle IDs, Personal Team and iPhone, saves the config, and offers to install right away and enable the hourly check.
 
-| Key | Meaning | Where to find it |
-|---|---|---|
-| `name` | short app name (used in the agent label) | anything |
-| `project` or `workspace` | path to `.xcodeproj` or `.xcworkspace` | your project |
-| `scheme` | build scheme | Xcode → Product → Scheme |
-| `bundle` | app bundle identifier | Signing & Capabilities |
-| `extensions` | bundle IDs of all embedded extensions (widgets etc.) | each extension target; `[]` if none |
-| `team` | your Personal Team ID (10 characters) | Build Settings → Development Team |
-| `device` | iPhone identifier | `xcrun devicectl list devices` |
-| `renewDaysBefore` | days before expiry to renew | default 3 |
-| `retryHours` | retry interval after a failure | default 6 |
+## How it works
 
-First run by hand, phone on cable:
-
-```bash
-python3 renew.py --force
-python3 renew.py --status
+```mermaid
+flowchart LR
+    A["⏰ Every hour<br/>LaunchAgent"] --> B{"More than 3 days<br/>left on the profile?"}
+    B -- yes --> Z["💤 Do nothing"]
+    B -- no --> C{"iPhone reachable?<br/>cable or Wi-Fi"}
+    C -- no --> W["⏳ waiting_device<br/>retry in an hour"]
+    C -- yes --> D["🔨 xcodebuild<br/>fresh 7-day signing"]
+    D --> E{"Did the expiry<br/>move forward?"}
+    E -- no --> N["⚠️ not_renewed<br/>+ notification"]
+    E -- yes --> F["📲 devicectl<br/>install over"]
+    F --> G["✅ installed"]
 ```
 
-If the status is `installed`, enable the hourly check:
+| Step | Why |
+|---|---|
+| Renew 3 days early | The Mac may be off, the phone away. The margin catches a moment when both are home |
+| Move old profiles aside before building | Otherwise Xcode happily re-signs with the same nearly-expired cached profile |
+| Success only if the expiry moved | "Build succeeded, nothing renewed" is the sneakiest bug in home-made scripts |
+| Check the app and every extension | Each widget has its own profile |
+| Install over, never uninstall | Uninstalling wipes the app's data |
+| macOS notification on failure | Find out three days early, not when the app won't open |
 
-```bash
-python3 enable.py
-```
+## 🖐 One-time setup
 
-`enable.py` copies `renew.py` into the data folder and registers a LaunchAgent (hourly and at login). It refuses to run before one successful install — by design.
+1. **Xcode → Settings → Accounts** — sign in with your Apple ID.
+2. Connect the iPhone by cable and tap **Trust This Computer**.
+3. In the project: **Signing & Capabilities → Team** — your Personal Team, **Automatically manage signing** on. Press **Run**.
+4. Enable **Developer Mode** on the iPhone (Settings → Privacy & Security).
+5. For Wi-Fi renewals: select the iPhone in **Finder** and enable **Show this iPhone when on Wi-Fi**.
 
 ## Commands
 
 ```bash
-python3 renew.py             # normal check (the agent runs it hourly)
-python3 renew.py --force     # build and install now
-python3 renew.py --status    # print status
+python3 setup.py [project folder]   # setup wizard
+python3 renew.py --force            # build and install now
+python3 renew.py --status           # current expiry and last attempt
+python3 enable.py                   # enable the hourly check (after one successful install)
 touch "$RENEW_HOME/force-next-renewal"   # install at the next check when the phone is reachable
 ```
 
+`RENEW_HOME` is the folder with config and logs for one app on one phone (default `~/Library/Application Support/ios-renew/<name>`); the wizard prints ready-to-run commands.
+
 ## Statuses
 
-| Status | Meaning | What to do |
-|---|---|---|
-| `installed` | renewed and installed | nothing |
-| `waiting_device` | phone not reachable | wait for the next hourly check; usually the phone is on another network |
-| `not_renewed` | Xcode reused the old profile | `renew.py --force`; if it repeats, build to the phone from Xcode once |
-| `failed` | build or install failed | see `last-build.log` and `last-command-error.log` |
+| | Status | Meaning | What to do |
+|---|---|---|---|
+| ✅ | `installed` | renewed and installed | nothing |
+| ⏳ | `waiting_device` | phone not reachable | wait for the next hourly check |
+| ⚠️ | `not_renewed` | Xcode reused the old profile | `renew.py --force`; if it repeats, build once from Xcode |
+| ❌ | `failed` | build or install failed | `last-build.log`, `last-command-error.log` in `RENEW_HOME` |
 
-## Known issues
+## Free Apple ID limits
 
-- **Xcode signs out of the Apple ID** after command-line builds. The build fails with "No Accounts" and you get a notification. Fix by hand: Signing & Capabilities → Team → Add an Account…
-- **Phone "not found" while it's nearby** — usually another network or a long sleep. Plug in the cable or wait.
-- **No free slot** — the device already has 3 free-signed apps.
-- **Mac off longer than the margin** — the app won't open until the next successful signing. Data is kept.
-- **Never delete the app** from the phone: its local data goes with it. Renewals always install over it.
+From [Apple's comparison page](https://developer.apple.com/support/compare-memberships/): 7-day profiles, up to 3 apps per device, 10 App IDs per 7 days, 3 devices; no server push and no iCloud. Widgets, local notifications and Live Activities started on the device work.
 
-## Security
+> [!IMPORTANT]
+> For **your own apps on your own devices**. Shipping to customers or staff needs the paid program and TestFlight or the App Store.
 
-- No passwords are requested or stored.
-- Don't publish your `config.json`, `status.json`, `ProfileBackups`, `.mobileprovision` files or build logs: they contain your team ID, device ID and paths with your username. They're in `.gitignore`.
+## FAQ
 
-## Status
+<details>
+<summary><b>"No Accounts" — renewal stopped</b></summary>
 
-Early version. The logic comes from the working script we use for our own app; this generic version is being verified on a real iPhone. Mac Catalyst is not included. Found a bug? Open an issue.
+Xcode sometimes signs out of the Apple ID after command-line builds. You'll get a notification. Fix by hand: Signing & Capabilities → Team → **Add an Account…**, then `renew.py --force`.
+</details>
 
-License: MIT.
+<details>
+<summary><b>The phone is nearby but the status is waiting_device</b></summary>
+
+Usually another network or a long sleep. Plug in the cable or wait. Check with `xcrun devicectl list devices`.
+</details>
+
+<details>
+<summary><b>Several apps or a second phone?</b></summary>
+
+One `RENEW_HOME` = one app on one phone. Run `setup.py` again for each. Mind the limits: 3 devices, 3 apps per device.
+</details>
+
+<details>
+<summary><b>Is my password sent anywhere?</b></summary>
+
+No. Signing is done by Xcode with the account it already has. Three small Python files, no dependencies — readable in ten minutes.
+</details>
+
+## Don't publish
+
+`config.json`, `status.json`, `ProfileBackups`, `.mobileprovision` files and build logs (team ID, device ID, paths with your username). Already in `.gitignore`.
+
+## Project status
+
+Early version. The logic comes from the working script we use for our own app; this generic version is being verified on a real iPhone. No Mac Catalyst yet. Found a bug? [Open an issue](https://github.com/edemium/ios-renew/issues).
+
+---
+
+<p align="center">
+  Made by <a href="https://edemium.ru/vibe/">Edemium</a> — we take vibe-coded projects to production.<br>
+  <sub>MIT</sub>
+</p>
