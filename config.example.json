@@ -1,12 +1,12 @@
 {
   "name": "MyApp",
-  "project": "/Users/you/Projects/MyApp/MyApp.xcodeproj",
+  "project": "/path/to/MyApp.xcodeproj",
   "scheme": "MyApp",
   "configuration": "Release",
   "bundle": "com.example.myapp",
   "extensions": [],
-  "team": "ABCDE12345",
-  "device": "00008110-000000000000000E",
+  "team": "<10-char Personal Team ID from Xcode>",
+  "device": "<from: xcrun devicectl list devices>",
   "renewDaysBefore": 3,
   "retryHours": 6
 }
